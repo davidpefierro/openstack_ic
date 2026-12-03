@@ -1,0 +1,6 @@
+# Copia este fichero a terraform.tfvars y pon tus valores.
+# terraform.tfvars no se sube a Git (está en .gitignore).
+image          = "Debian 13 Trixie"
+flavor         = "m1.normal"
+key_name       = "nombre-de-tu-par-de-claves"
+public_network = "ext-net"

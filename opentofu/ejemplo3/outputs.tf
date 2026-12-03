@@ -1,5 +1,5 @@
 ###############################################################
-# Outputs del Ejemplo 3 (versión correcta y estable)
+# Outputs del Ejemplo 3
 ###############################################################
 
 # IP flotante asignada a la máquina 1
@@ -8,7 +8,7 @@ output "vm1_floating_ip" {
   value       = openstack_networking_floatingip_v2.fip_vm1.address
 }
 
-# IP interna de VM1 (la forma más segura)
+# IP interna de VM1
 output "vm1_fixed_ip" {
   description = "IP interna de la máquina 1"
   value       = openstack_compute_instance_v2.vm1.network[0].fixed_ip_v4

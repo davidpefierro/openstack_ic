@@ -19,16 +19,16 @@ resource "openstack_networking_network_v2" "asir_net" {
 
 # Crear subred 192.168.10.0/24 asociada a esa red
 resource "openstack_networking_subnet_v2" "asir_subnet" {
-  name       = "asir-subnet"
-  network_id = openstack_networking_network_v2.asir_net.id
-  cidr       = "192.168.10.0/24"
-  ip_version = 4
-  gateway_ip = "192.168.10.1"
-  enable_dhcp     = true
+  name        = "asir-subnet"
+  network_id  = openstack_networking_network_v2.asir_net.id
+  cidr        = "192.168.10.0/24"
+  ip_version  = 4
+  gateway_ip  = "192.168.10.1"
+  enable_dhcp = true
 
   dns_nameservers = ["8.8.8.8"]
 
-  # Terraform requiere bloques individuales para los pools
+  # OpenTofu requiere bloques individuales para los pools
   allocation_pool {
     start = "192.168.10.10"
     end   = "192.168.10.200"
@@ -60,10 +60,10 @@ resource "openstack_networking_router_interface_v2" "asir_router_interface" {
 #    Equivalente a OS::Neutron::SecurityGroup
 ###############################################################
 
-# Crear Security Group que permitirá solo SSH
+# Crear Security Group que permitirá SSH e ICMP
 resource "openstack_networking_secgroup_v2" "ssh_sg" {
   name        = "ssh-sg"
-  description = "Permite tráfico SSH"
+  description = "Permite tráfico SSH e ICMP"
 }
 
 # Regla para permitir SSH desde cualquier origen
@@ -73,6 +73,15 @@ resource "openstack_networking_secgroup_rule_v2" "ssh_rule" {
   protocol          = "tcp"
   port_range_min    = 22
   port_range_max    = 22
+  remote_ip_prefix  = "0.0.0.0/0"
+  security_group_id = openstack_networking_secgroup_v2.ssh_sg.id
+}
+
+# Regla para permitir ping (ICMP) desde cualquier origen
+resource "openstack_networking_secgroup_rule_v2" "icmp_rule" {
+  direction         = "ingress"
+  ethertype         = "IPv4"
+  protocol          = "icmp"
   remote_ip_prefix  = "0.0.0.0/0"
   security_group_id = openstack_networking_secgroup_v2.ssh_sg.id
 }
@@ -142,7 +151,9 @@ resource "openstack_networking_floatingip_associate_v2" "fip_assoc_vm1" {
   floating_ip = openstack_networking_floatingip_v2.fip_vm1.address
   port_id     = openstack_networking_port_v2.port_vm1.id
 
-  # Igual que en Heat usamos depends_on para asegurar el orden:
+  # Igual que en Heat, depends_on asegura el orden: la IP flotante solo se
+  # puede asociar cuando el router ya está conectado a la subred. Sin esto,
+  # OpenTofu puede fallar con "External network is not reachable from subnet".
   depends_on = [
     openstack_networking_router_interface_v2.asir_router_interface
   ]

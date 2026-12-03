@@ -2,12 +2,16 @@ terraform {
   required_providers {
     openstack = {
       source  = "terraform-provider-openstack/openstack"
-      version = "~> 1.54.0"
+      version = "~> 3.0"
     }
   }
 }
 
+# Las credenciales NO se escriben aquí. Hay dos formas de proporcionarlas:
+#
+# 1. Con el fichero openrc: ejecuta "source proyecto-openrc.sh" y deja este
+#    bloque vacío (el provider lee las variables OS_*).
+# 2. Con clouds.yaml: descomenta la línea de abajo y pon el nombre de tu cloud.
 provider "openstack" {
-  # No se configuran credenciales aquí.
-  # Se cargarán desde las variables de entorno exportadas por source openrc.sh
+  # cloud = "nombre"
 }
