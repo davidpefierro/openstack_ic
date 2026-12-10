@@ -8,6 +8,9 @@ parameters:
   image:
     type: string
     description: "Imagen para las instancias"
+  image2:
+    type: string
+    description: "Imagen para la segunda instancia (maquina-2)"
   flavor:
     type: string
     description: "Flavor de las máquinas"
@@ -112,7 +115,7 @@ resources:
     type: OS::Nova::Server
     properties:
       name: maquina-2
-      image: { get_param: image }
+      image: { get_param: image2 }
       flavor: { get_param: flavor }
       key_name: { get_param: key_name }
       networks:

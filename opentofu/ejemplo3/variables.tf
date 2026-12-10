@@ -17,3 +17,8 @@ variable "public_network" {
   type        = string
   description = "Nombre de la red pública"
 }
+
+variable "image2" {
+  type        = string
+  description = "Imagen para la segunda instancia (maquina-2)"
+}

@@ -166,7 +166,7 @@ resource "openstack_networking_floatingip_associate_v2" "fip_assoc_vm1" {
 
 resource "openstack_compute_instance_v2" "vm2" {
   name        = "maquina-2"
-  image_name  = var.image
+  image_name  = var.image2
   flavor_name = var.flavor
   key_pair    = var.key_name
 

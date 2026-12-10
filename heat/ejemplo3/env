@@ -1,5 +1,6 @@
 parameters:
   image: "Debian 13 Trixie"
+  image2: "Ubuntu 24.04 LTS"
   flavor: "m1.normal"
   key_name: "Omen"
   public_network: "ext-net"
