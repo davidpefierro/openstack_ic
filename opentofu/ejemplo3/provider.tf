@@ -13,5 +13,5 @@ terraform {
 #    bloque vacío (el provider lee las variables OS_*).
 # 2. Con clouds.yaml: descomenta la línea de abajo y pon el nombre de tu cloud.
 provider "openstack" {
-  # cloud = "nombre"
+  cloud = "practica"
 }
