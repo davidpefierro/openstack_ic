@@ -1,0 +1,12 @@
+---
+- name: Configurar el servidor web
+  hosts: web
+  become: true
+  roles:
+    - web
+
+- name: Configurar el proxy inverso
+  hosts: proxy
+  become: true
+  roles:
+    - proxy

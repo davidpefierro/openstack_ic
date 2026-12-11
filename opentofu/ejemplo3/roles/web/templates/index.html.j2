@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Escenario OpenStack</title></head>
+<body>
+  <h1>Servida por {{ inventory_hostname }}</h1>
+  <p>Hostname: {{ ansible_facts['hostname'] }}</p>
+  <p>IP: {{ ansible_facts['default_ipv4']['address'] }}</p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+---
+- name: Instalar nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+
+- name: Configurar el proxy inverso
+  ansible.builtin.template:
+    src: default.conf.j2
+    dest: /etc/nginx/sites-available/default
+    mode: "0644"
+  notify: Reiniciar nginx
+
+- name: Asegurar que nginx está arrancado
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
